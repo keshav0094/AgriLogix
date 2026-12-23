@@ -4,7 +4,9 @@ import axios from 'axios';
 // ALL TRAFFIC GOES TO JAVA (Port 8080)
 // Java acts as the bridge to the Python AI
 // ==========================================
-export const API_BASE_URL = 'http://localhost:8080/api/v1';
+export const API_BASE_URL =
+  (import.meta.env.VITE_API_BASE_URL as string | undefined)?.replace(/\/$/, '') ||
+  'http://localhost:8080/api/v1';
 
 
 

@@ -52,7 +52,7 @@ function App() {
   return (
     <OrderProvider>
       <LanguageProvider>
-        <BrowserRouter>
+        <BrowserRouter basename="/AgriLogix">
         <div className="min-h-screen bg-gray-50 flex flex-col font-sans">
           <TopNav isVerified={isVerified} onLogin={handleLogin} />
           
