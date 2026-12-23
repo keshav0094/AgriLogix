@@ -16,4 +16,4 @@ EXPOSE 8000
 
 # Start the FastAPI server using Uvicorn on all network interfaces
 # Replace the last line of your Dockerfile with this:
-CMD ["gunicorn", "-k", "uvicorn.workers.UvicornWorker", "-w", "4", "-b", "0.0.0.0:8000", "main:app"]
+CMD ["gunicorn", "-k", "uvicorn.workers.UvicornWorker", "-w", "1", "-b", "0.0.0.0:8000", "main:app"]
