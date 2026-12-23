@@ -1,4 +1,3 @@
-import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useOrders } from '../contexts/OrderContext';
 import { useLanguage } from '../contexts/LanguageContext';

@@ -1,60 +1,57 @@
-# AgriLogix - Smart India Hackathon Prototype
+# AgriLogix
 
-AgriLogix is a full-stack agricultural logistics optimization platform. It leverages a VRPPD AI routing engine to optimize fleet dispatch, reduce transit costs, and visualize delivery routes on a live interactive dashboard.
+AgriLogix is a full-stack agricultural logistics optimization platform.
 
-## Architecture
+## Stack
 
-* **AI Engine:** Python, FastAPI, Google OR-Tools (VRPPD Solver)
-* **Backend:** Java 17, Spring Boot 3.x (Spring Data JPA), MySQL
-* **Frontend:** React 18, Vite, Tailwind CSS, Leaflet.js
+- AI engine: Python, FastAPI, Prophet, OR-Tools
+- Backend: Java 17, Spring Boot, Spring Data JPA, MySQL
+- Frontend: React, Vite, Tailwind CSS, Leaflet
 
-## Quick Start
+## Windows prerequisites
 
-### 1. Database Setup
+Install these before setup:
 
-Create a MySQL database named `agrilogix_db`. The Spring Boot backend will auto-generate the schema on startup. Ensure your local MySQL server is running on port `3306`.
+- Python 3.9–3.12 (Python 3.11 recommended)
+- Node.js 20.19+ and npm 10+
+- JDK 17
+- MySQL 8 running on port 3306
+- Git
 
-### 2. Boot the AI Engine
+MySQL, JDK, Python, and Node.js directories must not contain spaces in the commands used to launch them.
 
-Open a terminal, navigate to the my-part directory, set up your virtual environment `(venv)`, install dependencies, and start the FastAPI server:
+## One-time setup
 
-```powershell
-cd ai-engine
-python -m venv venv
-.\venv\Scripts\activate
-pip install -r requirements.txt
-uvicorn main:app --reload
-```
-
-*The AI API will be available at* *`http://localhost:8000`**.*
-
-### 3. Boot the Java Backend
-
-Open a **new** terminal tab, navigate to the backend directory, and start the Spring server:
-
-PowerShell
+Open PowerShell in the repository root:
 
 ```powershell
-cd java-backend\demo
-.\mvnw spring-boot:run
+Set-ExecutionPolicy -Scope Process Bypass
+.\setup.ps1
 ```
 
-*The backend API will be available at* *`http://localhost:8080`**.*
+The setup script creates the Python virtual environment, installs dependencies, installs frontend packages, downloads Maven dependencies, and asks for the local MySQL database settings.
 
-### 4. Start the Frontend Dashboard
-
-Open a **third** terminal tab, navigate to the frontend directory, install dependencies, and start the Vite development server:
-
-PowerShell
+## Start the application
 
 ```powershell
-cd frontend
-npm install
-npm run dev
+.\start.ps1
 ```
 
-*The interactive dashboard will be available at* *`http://localhost:5173`**.*
+This opens the AI engine, Java backend, and frontend in separate PowerShell windows.
 
-## Author
+Local URLs:
 
-* Keshav Murari
+- Frontend: http://localhost:5173
+- Java API: http://localhost:8080
+- AI API: http://localhost:8000
+- AI documentation: http://localhost:8000/docs
+
+Stop the application with:
+
+```powershell
+.\stop.ps1
+```
+
+## Manual setup
+
+See [Initiation.md](Initiation.md) for manual commands and troubleshooting.

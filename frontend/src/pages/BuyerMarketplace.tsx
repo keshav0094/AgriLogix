@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { getListings, getCropsPrices } from '../services/api';
+import { getCropsPrices } from '../services/api';
 import Select from 'react-select';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useOrders } from '../contexts/OrderContext';
