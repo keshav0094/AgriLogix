@@ -55,3 +55,17 @@ Stop the application with:
 ## Manual setup
 
 See [Initiation.md](Initiation.md) for manual commands and troubleshooting.
+
+## Repository layout
+
+```text
+ai-engine/       FastAPI forecasting and routing service
+database/        Database schema and seed definitions
+frontend/        React and Vite web application
+java-backend/    Spring Boot API
+.github/         GitHub Pages deployment workflow
+render.yaml      Render service configuration
+setup.ps1        Windows setup script
+start.ps1        Windows application launcher
+stop.ps1         Windows application stopper
+```

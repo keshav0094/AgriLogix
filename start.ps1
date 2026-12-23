@@ -36,7 +36,7 @@ if (-not $env:JAVA_HOME) {
 }
 
 $AiCommand = "Set-Location '$RepoRoot\ai-engine'; & '$AiPython' -m uvicorn main:app --reload --host 127.0.0.1 --port 8000"
-$JavaCommand = "${JavaEnvCommand}Set-Location '$RepoRoot\java-backend\demo'; .\mvnw.cmd spring-boot:run"
+$JavaCommand = "${JavaEnvCommand}Set-Location '$RepoRoot\java-backend'; .\mvnw.cmd spring-boot:run"
 $FrontendCommand = "Set-Location '$RepoRoot\frontend'; npm run dev -- --host 127.0.0.1"
 
 Start-Process powershell -ArgumentList "-NoExit", "-Command", "& { $AiCommand }"

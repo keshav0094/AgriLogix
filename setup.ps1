@@ -63,7 +63,7 @@ if ($LASTEXITCODE -ne 0) {
 }
 
 Set-Location $RepoRoot
-Set-Location ".\java-backend\demo"
+Set-Location ".\java-backend"
 if (-not $env:JAVA_HOME) {
     $AdoptiumJdk = Get-ChildItem "C:\Program Files\Eclipse Adoptium" -Directory -Filter "jdk-17*" -ErrorAction SilentlyContinue |
         Select-Object -First 1

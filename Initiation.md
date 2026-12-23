@@ -73,7 +73,7 @@ $jdkPath = Get-ChildItem "C:\Program Files\Eclipse Adoptium" -Directory -Filter 
   Select-Object -First 1 -ExpandProperty FullName
 $env:JAVA_HOME = $jdkPath
 $env:PATH = "$jdkPath\bin;$env:PATH"
-Set-Location java-backend\demo
+Set-Location java-backend
 .\mvnw.cmd spring-boot:run
 ```
 
