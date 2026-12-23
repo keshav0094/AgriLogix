@@ -9,6 +9,7 @@ import com.example.demo.repository.AppUserRepository;
 import com.example.demo.repository.OrderRepository;
 import com.example.demo.repository.VehicleRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
@@ -32,7 +33,8 @@ public class LogisticsOptimizationService {
     @Autowired
     private VehicleRepository vehicleRepository;
 
-    private static final String AI_ENGINE_URL = "http://127.0.0.1:8000/api/v1/logistics/optimize-routes";
+    @Value("${AI_ENGINE_URL:http://127.0.0.1:8000}")
+    private String aiEngineUrl;
 
     public AiRoutingResponse triggerAiOptimization() {
         List<Order> pendingOrders = orderRepository.findByStatus(OrderStatus.PENDING);
@@ -80,7 +82,10 @@ public class LogisticsOptimizationService {
 
         request.setVehicles(vehicleConfigs);
 
-        ResponseEntity<AiRoutingResponse> response = restTemplate.postForEntity(AI_ENGINE_URL, request, AiRoutingResponse.class);
+        ResponseEntity<AiRoutingResponse> response = restTemplate.postForEntity(
+                aiEngineUrl + "/api/v1/logistics/optimize-routes",
+                request,
+                AiRoutingResponse.class);
         return response.getBody();
     }
 }

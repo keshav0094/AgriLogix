@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: agrilogix-ai
+    runtime: docker
+    dockerfilePath: ./ai-engine/Dockerfile
+    dockerContext: ./ai-engine
+    plan: free
+
+  - type: web
+    name: agrilogix-java
+    runtime: docker
+    dockerfilePath: ./java-backend/demo/Dockerfile
+    dockerContext: ./java-backend/demo
+    plan: free
+    envVars:
+      - key: SERVER_PORT
+        value: 8080
+      - key: SPRING_DATASOURCE_URL
+        sync: false
+      - key: SPRING_DATASOURCE_USERNAME
+        sync: false
+      - key: SPRING_DATASOURCE_PASSWORD
+        sync: false
