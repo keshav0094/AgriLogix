@@ -109,6 +109,10 @@ export const getCrops = async () => {
   return await axios.get(`${API_BASE_URL}/forecast/crops`);
 };
 
+export const getForecastBootstrap = async () => {
+  return await axios.get(`${API_BASE_URL}/forecast/bootstrap`);
+};
+
 export const getCropsPrices = async (limit: number = 30) => {
   return await axios.get(`${API_BASE_URL}/forecast/crops/prices?limit=${limit}`);
 };

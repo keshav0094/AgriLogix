@@ -2,13 +2,18 @@ import pandas as pd
 import numpy as np
 from datetime import datetime, timedelta
 # pyrefly: ignore [missing-import]
-from prophet import Prophet
 import os
-from sqlalchemy import create_engine, pool, text
+from sqlalchemy import create_engine, text
 import traceback
 
 DATABASE_URL = os.getenv("DATABASE_URL", "postgresql://neondb_owner:npg_9TwW3YoGBhHy@ep-weathered-bread-ayejkoqt-pooler.c-5.us-east-2.aws.neon.tech/neondb?sslmode=require")
-engine = create_engine(DATABASE_URL, poolclass=pool.NullPool)
+engine = create_engine(
+    DATABASE_URL,
+    pool_size=5,
+    max_overflow=5,
+    pool_pre_ping=True,
+    pool_recycle=1800,
+)
 
 MSP_DICT = {
     "wheat": 2275,

@@ -24,6 +24,12 @@ public class ForecastController {
         return ResponseEntity.ok(response);
     }
 
+    @GetMapping("/bootstrap")
+    public ResponseEntity<Object> getForecastBootstrap() {
+        Object response = restTemplate.getForObject(aiEngineUrl + "/api/v1/forecast/bootstrap", Object.class);
+        return ResponseEntity.ok(response);
+    }
+
     @GetMapping("/crops/prices")
     public ResponseEntity<Object> getCropsPrices(@RequestParam(value = "limit", defaultValue = "30") int limit) {
         Object response = restTemplate.getForObject(aiEngineUrl + "/api/v1/forecast/crops/prices?limit=" + limit, Object.class);

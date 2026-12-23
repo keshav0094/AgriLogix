@@ -52,6 +52,10 @@ Stop the application with:
 .\stop.ps1
 ```
 
+## Production hosting and performance
+
+GitHub Actions builds and deploys the frontend to GitHub Pages when changes reach `main`. The Java API and AI service are separate Render services configured in `render.yaml`; they are not deployed by the Pages workflow. Free Render services may spin down after inactivity, so the first request after a quiet period can still be slower than later requests. The code reduces AI startup work, reuses database connections, and combines the farmer portal's initial crop/region lookups, but eliminating host spin-down requires an always-on service plan or hosting provider.
+
 ## Manual setup
 
 See [Initiation.md](Initiation.md) for manual commands and troubleshooting.

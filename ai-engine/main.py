@@ -4,11 +4,9 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from typing import List, Optional
 import uuid
-from fastapi.middleware.cors import CORSMiddleware
 
 # Ignore Pyright import warnings for local files
 from forecast_engine import run_price_forecast, get_unique_crops, get_regions_for_crop, get_top_crops_with_prices  # type: ignore
-from routing_engine import solve_vrppd          # type: ignore
 
 app = FastAPI(
     title="KrishiSetu AI Engine",
@@ -27,14 +25,6 @@ app.add_middleware(
 @app.on_event("startup")
 def startup_event():
     start_pipeline()
-
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
 
 # --- Models for Forecasting ---
 class ForecastRequest(BaseModel):
@@ -118,6 +108,21 @@ def get_crops():
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
+@app.get("/api/v1/forecast/bootstrap")
+def get_forecast_bootstrap():
+    try:
+        crops = get_unique_crops()
+        regions = get_regions_for_crop(crops[0]) if crops else []
+        return {
+            "status": "success",
+            "data": {
+                "crops": crops,
+                "regions": regions,
+            },
+        }
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
 @app.get("/api/v1/forecast/crops/prices")
 def get_crops_prices(limit: int = 30):
     try:
@@ -148,6 +153,8 @@ def get_price_forecast(payload: ForecastRequest):
 @app.post("/api/v1/logistics/optimize-routes")
 def optimize_logistics(payload: RoutingRequest):
     try:
+        from routing_engine import solve_vrppd  # type: ignore
+
         # 1. Resolve Depot
         depot = [payload.depot.lat, payload.depot.lng] if payload.depot else DEFAULT_DEPOT
 

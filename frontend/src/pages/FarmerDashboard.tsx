@@ -1,5 +1,5 @@
-import { useState, useEffect } from 'react';
-import { getPriceForecast, getCrops, getRegions } from '../services/api';
+import { useState, useEffect, useRef } from 'react';
+import { getPriceForecast, getForecastBootstrap, getRegions } from '../services/api';
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 import Select from 'react-select';
 import { useLanguage } from '../contexts/LanguageContext';
@@ -21,6 +21,7 @@ export function FarmerDashboard() {
   const [loading, setLoading] = useState(false);
   const [isNewListingOpen, setIsNewListingOpen] = useState(false);
   const [viewListingId, setViewListingId] = useState<string | null>(null);
+  const skipInitialRegionsFetch = useRef(false);
 
   const initialListings = [
     { id: 'AG-2024-0891', crop: 'Wheat', qty: '12 Quintal', grade: 'A', price: '₹2,510/q', status: 'Active', bids: 4, listed: '17 Sep 2026' },
@@ -29,32 +30,48 @@ export function FarmerDashboard() {
   ];
   const [listings, setListings] = useState(initialListings);
 
-  // 1. Initial Load: Fetch Crops from DB
+  // 1. Load the default crop and its regions together to avoid a request waterfall.
   useEffect(() => {
-    const fetchInitialCrops = async () => {
+    let cancelled = false;
+    const fetchInitialOptions = async () => {
       try {
-        const res = await getCrops();
-        if (res?.data?.data) {
-          const crops: string[] = res.data.data;
-          // Note: Since DB just returns string, we format label and value the same.
-          // In a real app we'd fetch boolean MSP flag from DB too, but we'll assume isMsp logic from python.
-          const formattedCrops = crops.map(c => ({ label: t(c), value: c, isMsp: true }));
-          setCropOptions(formattedCrops);
-          if (formattedCrops.length > 0) {
-            setSelectedCrop(formattedCrops[0]);
-          }
+        const res = await getForecastBootstrap();
+        if (cancelled || !res?.data?.data) return;
+
+        const crops: string[] = res.data.data.crops || [];
+        const regions: string[] = res.data.data.regions || [];
+        const formattedCrops = crops.map(c => ({ label: t(c), value: c, isMsp: true }));
+        const formattedRegions = regions.map(r => ({ label: t(r), value: r }));
+
+        skipInitialRegionsFetch.current = true;
+        setCropOptions(formattedCrops);
+        setRegionOptions(formattedRegions);
+        if (formattedCrops.length > 0) {
+          setSelectedCrop(formattedCrops[0]);
+        }
+        if (formattedRegions.length > 0) {
+          setSelectedRegion(formattedRegions[0]);
         }
       } catch (err) {
-        console.error("Failed to load crops from DB", err);
+        if (!cancelled) {
+          console.error("Failed to load initial forecast options", err);
+        }
       }
     };
-    fetchInitialCrops();
+    fetchInitialOptions();
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   // 2. Dependent Dropdown: Fetch Regions based on Selected Crop
   useEffect(() => {
     const fetchDependentRegions = async () => {
       if (!selectedCrop) return;
+      if (skipInitialRegionsFetch.current) {
+        skipInitialRegionsFetch.current = false;
+        return;
+      }
       setRegionsLoading(true);
       setSelectedRegion(null); // Clear selected region
       try {
