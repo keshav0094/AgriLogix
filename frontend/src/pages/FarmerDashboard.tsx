@@ -153,13 +153,13 @@ export function FarmerDashboard() {
   return (
     <main className="bg-gray-50 min-h-[calc(100vh-68px)]">
       {/* Page header */}
-      <div className="bg-white border-b border-gray-200 py-5 px-8">
+      <div className="bg-white border-b border-gray-200 py-5 px-4 sm:px-8">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div>
             <div className="text-sm text-gray-500 font-medium mb-1">{t('farmer.welcome')}</div>
-            <h1 className="font-extrabold text-2xl md:text-3xl text-gray-900 m-0 flex items-center gap-3">
+            <h1 className="font-extrabold text-xl sm:text-2xl md:text-3xl text-gray-900 m-0 flex flex-wrap items-center gap-2 sm:gap-3">
               Ramesh Kumar Yadav
-              <span className="text-xs bg-green-100 text-green-800 px-3 py-1 rounded-full font-bold">{t('farmer.verified')}</span>
+              <span className="text-[11px] sm:text-xs bg-green-100 text-green-800 px-2.5 sm:px-3 py-1 rounded-full font-bold">{t('farmer.verified')}</span>
             </h1>
           </div>
           <div className="text-left sm:text-right">
@@ -169,11 +169,11 @@ export function FarmerDashboard() {
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto p-6 md:p-8 flex flex-col gap-8">
+      <div className="max-w-7xl mx-auto p-4 sm:p-6 md:p-8 flex flex-col gap-6 sm:gap-8">
 
         {/* AI Price Predictor panel */}
         <section className="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm">
-          <div className="bg-green-800 py-4 px-6 md:px-8 flex items-center gap-3">
+          <div className="bg-green-800 py-4 px-4 sm:px-6 md:px-8 flex items-center gap-3">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
               <path d="M3 18l5-8 4 5 3-4 6 7" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
               <circle cx="19" cy="5" r="3" fill="#FCD34D"/>
@@ -181,10 +181,10 @@ export function FarmerDashboard() {
             <h2 className="font-bold text-xl text-white m-0">{t('farmer.aiTitle')}</h2>
           </div>
 
-          <div className="p-6 md:p-8">
+          <div className="p-4 sm:p-6 md:p-8">
             {/* Controls row */}
-            <div className="flex flex-wrap gap-5 mb-8 items-end">
-              <div className="flex-1 min-w-[220px]">
+            <div className="flex flex-wrap gap-4 sm:gap-5 mb-6 sm:mb-8 items-end">
+              <div className="w-full sm:w-auto sm:flex-1 sm:min-w-[220px]">
                 <label className="block text-sm font-semibold text-gray-700 mb-2">{t('farmer.selectCrop')}</label>
                 <Select
                   value={selectedCrop}
@@ -197,7 +197,7 @@ export function FarmerDashboard() {
                   isSearchable
                 />
               </div>
-              <div className="flex-1 min-w-[220px]">
+              <div className="w-full sm:w-auto sm:flex-1 sm:min-w-[220px]">
                 <label className="block text-sm font-semibold text-gray-700 mb-2">{t('farmer.selectRegion')}</label>
                 <Select
                   value={selectedRegion}
@@ -212,18 +212,18 @@ export function FarmerDashboard() {
                 />
               </div>
               <button onClick={fetchForecast} disabled={loading || !selectedCrop || !selectedRegion}
-                className="p-[11px] px-8 bg-green-800 hover:bg-green-700 text-white border-none rounded-md font-bold text-base shadow-md transition-colors whitespace-nowrap disabled:opacity-50 h-[42px]">
+                className="w-full sm:w-auto min-h-11 px-4 sm:px-8 bg-green-800 hover:bg-green-700 text-white border-none rounded-md font-bold text-base shadow-md transition-colors disabled:opacity-50">
                 {loading ? t('farmer.computing') : t('farmer.train')}
               </button>
             </div>
 
             {/* Chart + summary side-by-side */}
-            <div className="grid grid-cols-1 lg:grid-cols-[1fr_280px] gap-8">
-              <div className="border border-gray-200 rounded-xl p-5 pt-4 bg-white h-[320px]">
-                <div className="text-sm font-semibold text-gray-700 mb-4">
+            <div className="grid grid-cols-1 lg:grid-cols-[1fr_280px] gap-5 sm:gap-8">
+              <div className="border border-gray-200 rounded-xl p-3 sm:p-5 pt-4 bg-white h-[280px] sm:h-[320px] min-w-0">
+                <div className="text-xs sm:text-sm font-semibold text-gray-700 mb-3 sm:mb-4 break-words">
                   {t('farmer.trend')} — {selectedCrop?.label || '...'} · {selectedRegion?.label || '...'}
                 </div>
-                <div className="h-[240px] w-full">
+                <div className="h-[205px] sm:h-[240px] w-full">
                   <ResponsiveContainer width="100%" height="100%">
                     <AreaChart data={forecastData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
                       <defs>
@@ -244,9 +244,9 @@ export function FarmerDashboard() {
 
               {/* Right: price summary + CTA */}
               <div className="flex flex-col gap-4">
-                <div className="bg-green-50 border border-green-300 rounded-xl p-5">
+                <div className="bg-green-50 border border-green-300 rounded-xl p-4 sm:p-5">
                   <div className="text-sm font-semibold text-green-800 mb-1">{t('farmer.aiRecPrice')}</div>
-                  <div className="font-extrabold text-4xl text-green-700">₹{predictedPrice}<span className="text-lg font-bold">/q</span></div>
+                  <div className="font-extrabold text-3xl sm:text-4xl text-green-700">₹{predictedPrice}<span className="text-lg font-bold">/q</span></div>
                   <div className="text-sm text-green-700 mt-2 font-medium">
                     {predictedPrice > historicalBaseline ? `+₹${predictedPrice - historicalBaseline} ${t('farmer.vsToday')}` : `-₹${historicalBaseline - predictedPrice} ${t('farmer.vsToday')}`}
                   </div>
@@ -273,13 +273,49 @@ export function FarmerDashboard() {
 
         {/* Active Listings table */}
         <section className="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm">
-          <div className="p-5 md:px-8 border-b border-gray-200 flex items-center justify-between">
-            <h2 className="font-bold text-xl text-gray-900 m-0">{t('farmer.activeListings')}</h2>
-            <button onClick={() => setIsNewListingOpen(true)} className="py-2 px-5 bg-green-50 text-green-800 border border-green-300 rounded-lg font-bold text-sm hover:bg-green-100 transition-colors">
+          <div className="p-4 sm:p-5 md:px-8 border-b border-gray-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <h2 className="font-bold text-lg sm:text-xl text-gray-900 m-0">{t('farmer.activeListings')}</h2>
+            <button onClick={() => setIsNewListingOpen(true)} className="w-full sm:w-auto min-h-11 py-2 px-5 bg-green-50 text-green-800 border border-green-300 rounded-lg font-bold text-sm hover:bg-green-100 transition-colors">
               {t('farmer.newListingBtn')}
             </button>
           </div>
-          <div className="overflow-x-auto">
+          <div className="grid gap-3 p-4 lg:hidden">
+            {listings.map(r => (
+              <article key={r.id} className="rounded-xl border border-gray-200 p-4">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <h3 className="font-bold text-gray-900 break-words">{t(r.crop)}</h3>
+                    <div className="mt-1 font-mono text-xs text-green-800 break-all">{r.id}</div>
+                  </div>
+                  <span className={`${statusColor[r.status]} shrink-0 font-bold text-xs px-2.5 py-1 rounded-full whitespace-nowrap`}>{r.status}</span>
+                </div>
+                <dl className="grid grid-cols-2 gap-x-4 gap-y-3 mt-4 text-sm">
+                  <div>
+                    <dt className="text-xs text-gray-500">{t('farmer.col.qty')}</dt>
+                    <dd className="font-semibold text-gray-900">{r.qty}</dd>
+                  </div>
+                  <div>
+                    <dt className="text-xs text-gray-500">{t('farmer.col.grade')}</dt>
+                    <dd className="font-semibold text-gray-900">Grade {r.grade}</dd>
+                  </div>
+                  <div>
+                    <dt className="text-xs text-gray-500">{t('farmer.col.price')}</dt>
+                    <dd className="font-bold text-gray-900">{r.price}</dd>
+                  </div>
+                  <div>
+                    <dt className="text-xs text-gray-500">{t('farmer.col.bids')}</dt>
+                    <dd className="font-semibold text-gray-900">{r.bids}</dd>
+                  </div>
+                  <div className="col-span-2">
+                    <dt className="text-xs text-gray-500">{t('farmer.col.listed')}</dt>
+                    <dd className="font-semibold text-gray-900">{r.listed}</dd>
+                  </div>
+                </dl>
+                <button onClick={() => setViewListingId(r.id)} className="mt-4 w-full min-h-11 bg-green-800 text-white rounded-lg font-semibold text-sm hover:bg-green-700 transition-colors">View listing</button>
+              </article>
+            ))}
+          </div>
+          <div className="hidden lg:block overflow-x-auto">
             <table className="w-full text-sm text-left">
               <thead className="bg-gray-50 text-gray-700 font-bold border-b-2 border-gray-200">
                 <tr>
@@ -315,15 +351,15 @@ export function FarmerDashboard() {
       </div>
       {/* NEW LISTING MODAL */}
       {isNewListingOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 p-4" onClick={() => setIsNewListingOpen(false)}>
-          <div className="bg-white rounded-xl shadow-2xl w-full max-w-md overflow-hidden" onClick={e => e.stopPropagation()}>
+        <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center overflow-y-auto bg-black bg-opacity-50 p-3 sm:p-4" onClick={() => setIsNewListingOpen(false)}>
+          <div className="my-auto bg-white rounded-xl shadow-2xl w-full max-w-md max-h-[calc(100dvh-1.5rem)] overflow-y-auto" onClick={e => e.stopPropagation()}>
             <div className="bg-green-800 text-white p-4">
               <h2 className="font-bold text-lg m-0">Create New Listing</h2>
             </div>
             <form onSubmit={handleCreateListing} className="p-6 flex flex-col gap-4">
               <div>
                 <label className="block text-sm font-semibold text-gray-700 mb-1">Crop</label>
-                <select name="crop" required defaultValue="" className="w-full border border-gray-300 rounded-lg p-2 text-gray-900 bg-white">
+                <select name="crop" required defaultValue="" className="w-full min-h-11 border border-gray-300 rounded-lg p-2 text-gray-900 bg-white">
                   {cropOptions.length === 0 ? (
                     <option value="" disabled>Loading DB Crops...</option>
                   ) : (
@@ -338,11 +374,11 @@ export function FarmerDashboard() {
               </div>
               <div>
                 <label className="block text-sm font-semibold text-gray-700 mb-1">Quantity (Quintals)</label>
-                <input name="qty" type="number" required min="1" className="w-full border border-gray-300 rounded-lg p-2 text-gray-900" placeholder="e.g. 50" />
+                <input name="qty" type="number" required min="1" className="w-full min-h-11 border border-gray-300 rounded-lg p-2 text-gray-900" placeholder="e.g. 50" />
               </div>
               <div>
                 <label className="block text-sm font-semibold text-gray-700 mb-1">Grade</label>
-                <select name="grade" required className="w-full border border-gray-300 rounded-lg p-2 text-gray-900 bg-white">
+                <select name="grade" required className="w-full min-h-11 border border-gray-300 rounded-lg p-2 text-gray-900 bg-white">
                   <option value="A+">Grade A+</option>
                   <option value="A">Grade A</option>
                   <option value="B">Grade B</option>
@@ -350,12 +386,12 @@ export function FarmerDashboard() {
               </div>
               <div>
                 <label className="block text-sm font-semibold text-gray-700 mb-1">Minimum Base Price (₹/q)</label>
-                <input name="price" type="number" required min="100" defaultValue={predictedPrice || ''} className="w-full border border-gray-300 rounded-lg p-2 text-gray-900" placeholder="e.g. 2500" />
+                <input name="price" type="number" required min="100" defaultValue={predictedPrice || ''} className="w-full min-h-11 border border-gray-300 rounded-lg p-2 text-gray-900" placeholder="e.g. 2500" />
               </div>
               
-              <div className="mt-4 flex gap-3 justify-end">
-                <button type="button" onClick={() => setIsNewListingOpen(false)} className="px-4 py-2 text-gray-600 hover:text-gray-900 font-semibold rounded-lg hover:bg-gray-100">Cancel</button>
-                <button type="submit" className="px-5 py-2 bg-green-700 hover:bg-green-800 text-white font-bold rounded-lg shadow">Publish Listing</button>
+              <div className="mt-4 flex flex-col-reverse sm:flex-row gap-3 sm:justify-end">
+                <button type="button" onClick={() => setIsNewListingOpen(false)} className="min-h-11 px-4 py-2 text-gray-600 hover:text-gray-900 font-semibold rounded-lg hover:bg-gray-100">Cancel</button>
+                <button type="submit" className="min-h-11 px-5 py-2 bg-green-700 hover:bg-green-800 text-white font-bold rounded-lg shadow">Publish Listing</button>
               </div>
             </form>
           </div>
@@ -368,8 +404,8 @@ export function FarmerDashboard() {
         if (!listing) return null;
         
         return (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 p-4" onClick={() => setViewListingId(null)}>
-            <div className="bg-white rounded-xl shadow-2xl w-full max-w-lg overflow-hidden" onClick={e => e.stopPropagation()}>
+          <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center overflow-y-auto bg-black bg-opacity-50 p-3 sm:p-4" onClick={() => setViewListingId(null)}>
+            <div className="my-auto bg-white rounded-xl shadow-2xl w-full max-w-lg max-h-[calc(100dvh-1.5rem)] overflow-y-auto" onClick={e => e.stopPropagation()}>
               <div className="bg-gray-50 border-b border-gray-200 p-5 flex justify-between items-center">
                 <div>
                   <h2 className="font-bold text-xl text-gray-900 m-0">{listing.crop}</h2>
@@ -430,10 +466,10 @@ export function FarmerDashboard() {
                   </div>
                 )}
                 
-                <div className="mt-8 flex justify-end gap-3">
-                  <button onClick={() => setViewListingId(null)} className="px-5 py-2.5 text-gray-600 hover:text-gray-900 font-bold rounded-lg hover:bg-gray-100 transition-colors">Close</button>
+                <div className="mt-8 flex flex-col-reverse sm:flex-row sm:justify-end gap-3">
+                  <button onClick={() => setViewListingId(null)} className="min-h-11 px-5 py-2.5 text-gray-600 hover:text-gray-900 font-bold rounded-lg hover:bg-gray-100 transition-colors">Close</button>
                   {listing.status !== 'In Transit' && listing.status !== 'Sold' && listing.bids > 0 && (
-                     <button onClick={() => handleAcceptBid(listing.id)} className="px-5 py-2.5 bg-green-700 hover:bg-green-800 text-white font-bold rounded-lg shadow-md transition-transform hover:-translate-y-0.5">Accept Highest Bid</button>
+                     <button onClick={() => handleAcceptBid(listing.id)} className="min-h-11 px-5 py-2.5 bg-green-700 hover:bg-green-800 text-white font-bold rounded-lg shadow-md transition-transform hover:-translate-y-0.5">Accept Highest Bid</button>
                   )}
                 </div>
               </div>

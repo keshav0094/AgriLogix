@@ -8,15 +8,15 @@ export function BuyerOrders() {
   const navigate = useNavigate();
 
   return (
-    <main className="bg-gray-50 min-h-[calc(100vh-68px)] p-6 md:p-8 flex-1">
+    <main className="bg-gray-50 min-h-[calc(100vh-68px)] p-4 sm:p-6 md:p-8 flex-1">
       <div className="max-w-5xl mx-auto">
-        <div className="flex items-center gap-4 mb-6">
-          <button onClick={() => navigate('/buyer')} className="p-2 bg-white rounded-lg border border-gray-200 hover:bg-gray-50 transition-colors">
+        <div className="flex items-center gap-3 sm:gap-4 mb-6">
+          <button onClick={() => navigate('/buyer')} aria-label="Back to marketplace" className="grid place-items-center w-11 h-11 shrink-0 bg-white rounded-lg border border-gray-200 hover:bg-gray-50 transition-colors">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
                <path d="M15 18l-6-6 6-6" stroke="#374151" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
             </svg>
           </button>
-          <h1 className="font-bold text-2xl text-gray-900 m-0">My Orders</h1>
+          <h1 className="font-bold text-xl sm:text-2xl text-gray-900 m-0">My Orders</h1>
         </div>
         
         <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
@@ -25,13 +25,13 @@ export function BuyerOrders() {
           ) : (
             <div className="divide-y divide-gray-200">
               {orders.map((order) => (
-                <div key={order.id} className="p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-gray-50 transition-colors">
-                  <div className="flex flex-col gap-1">
-                    <div className="flex items-center gap-3">
-                      <span className="font-bold text-lg text-gray-900">{t(order.crop) || order.crop}</span>
-                      <span className="px-2 py-0.5 bg-gray-100 text-gray-600 rounded-md text-xs font-bold font-mono">{order.id}</span>
+                <div key={order.id} className="p-4 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-gray-50 transition-colors">
+                  <div className="min-w-0 flex flex-col gap-1">
+                    <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+                      <span className="font-bold text-base sm:text-lg text-gray-900 break-words">{t(order.crop) || order.crop}</span>
+                      <span className="max-w-full px-2 py-0.5 bg-gray-100 text-gray-600 rounded-md text-xs font-bold font-mono break-all">{order.id}</span>
                     </div>
-                    <div className="text-sm text-gray-600 font-medium">
+                    <div className="text-sm text-gray-600 font-medium break-words">
                       Farmer: <span className="text-gray-900">{order.farmer}</span>
                     </div>
                     <div className="text-xs text-gray-500 mt-1 font-semibold">
@@ -39,7 +39,7 @@ export function BuyerOrders() {
                     </div>
                   </div>
                   
-                  <div className="flex items-center justify-between md:justify-end gap-6 md:min-w-[250px]">
+                  <div className="flex items-center justify-between md:justify-end gap-4 sm:gap-6 md:min-w-[250px]">
                     <div className="text-right">
                       <div className="font-extrabold text-lg text-green-800">₹{order.price.toLocaleString()}<span className="text-xs font-semibold text-gray-500">/q</span></div>
                       <div className="text-sm text-gray-600 font-medium">{order.weight}</div>

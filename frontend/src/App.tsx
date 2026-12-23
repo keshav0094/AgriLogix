@@ -28,8 +28,8 @@ function App() {
     if (!isVerified) {
       // Show warning and redirect to home if not verified
       return (
-        <div className="flex flex-col items-center justify-center h-[calc(100vh-68px)] bg-gray-50">
-          <div className="bg-white p-8 rounded-2xl shadow-lg border border-gray-200 text-center max-w-md w-full">
+        <div className="flex flex-col items-center justify-center min-h-[calc(100dvh-68px)] bg-gray-50 px-4 py-6">
+          <div className="bg-white p-6 sm:p-8 rounded-2xl shadow-lg border border-gray-200 text-center max-w-md w-full">
             <div className="text-5xl mb-4">🔒</div>
             <h2 className="font-extrabold text-2xl text-gray-900 mb-2">Access Restricted</h2>
             <p className="text-gray-600 mb-6 font-medium">Please complete your KYC verification to access this portal.</p>
@@ -68,8 +68,8 @@ function App() {
 
           {/* Mock KYC Modal */}
           {showKYCModal && (
-            <div className="fixed inset-0 bg-black/60 z-[100] flex items-center justify-center backdrop-blur-sm p-4">
-              <div className="bg-white rounded-2xl p-6 md:p-8 max-w-sm w-full shadow-2xl relative animate-in fade-in zoom-in duration-200">
+            <div className="fixed inset-0 bg-black/60 z-[100] flex items-start sm:items-center justify-center overflow-y-auto backdrop-blur-sm p-3 sm:p-4">
+              <div className="my-auto bg-white rounded-2xl p-6 md:p-8 max-h-[calc(100dvh-1.5rem)] overflow-y-auto max-w-sm w-full shadow-2xl relative animate-in fade-in zoom-in duration-200">
                 <button 
                   onClick={() => setShowKYCModal(false)}
                   className="absolute top-4 right-4 text-gray-400 hover:text-gray-600"

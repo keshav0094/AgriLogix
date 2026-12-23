@@ -18,6 +18,7 @@ export function BuyerMarketplace() {
   const [listings, setListings] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [currentPage, setCurrentPage] = useState(1);
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
   const ITEMS_PER_PAGE = 20;
 
@@ -105,15 +106,32 @@ export function BuyerMarketplace() {
   return (
     <main className="bg-gray-50 min-h-[calc(100vh-68px)] flex flex-col md:flex-row">
       {/* Sidebar */}
-      <aside className="w-full md:w-[300px] md:min-w-[300px] bg-white border-r border-gray-200 p-6 flex flex-col gap-8 md:overflow-y-auto">
-        <div>
-          <h2 className="font-bold text-xl text-gray-900 mb-4">{t('buyer.filters')}</h2>
+      <aside className="w-full md:w-[300px] md:min-w-[300px] bg-white border-r border-gray-200 p-4 sm:p-6 md:overflow-y-auto">
+        <div className="flex items-center justify-between md:hidden">
+          <h2 className="font-bold text-lg text-gray-900">{t('buyer.filters')}</h2>
+          <button
+            type="button"
+            onClick={() => setMobileFiltersOpen(open => !open)}
+            aria-expanded={mobileFiltersOpen}
+            aria-label={mobileFiltersOpen ? 'Hide filters' : 'Show filters'}
+            className="grid place-items-center w-11 h-11 rounded-lg border border-gray-200 text-gray-700"
+          >
+            <svg className={`transition-transform ${mobileFiltersOpen ? 'rotate-180' : ''}`} width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
+        </div>
+        <div className={`${mobileFiltersOpen ? 'flex' : 'hidden'} md:flex flex-col gap-6 md:gap-8 mt-4 md:mt-0`}>
+          <div className="hidden md:block">
+            <h2 className="font-bold text-xl text-gray-900 mb-4">{t('buyer.filters')}</h2>
+          </div>
+          <div>
           <input
             type="search"
             value={search}
             onChange={e => setSearch(e.target.value)}
             placeholder={t('buyer.search')}
-            className="w-full p-3 text-sm border-2 border-gray-300 rounded-lg outline-none focus:border-green-600 focus:ring-0"
+            className="w-full min-h-11 p-3 text-sm border-2 border-gray-300 rounded-lg outline-none focus:border-green-600 focus:ring-0"
           />
         </div>
 
@@ -137,7 +155,7 @@ export function BuyerMarketplace() {
           <div className="flex gap-2 flex-wrap">
             {['A+', 'A', 'B'].map(g => (
               <button key={g} onClick={() => toggleGrade(g)}
-                className={`px-4 py-2 rounded-lg border-2 font-bold text-sm cursor-pointer transition-colors ${
+                className={`min-h-11 px-3 sm:px-4 py-2 rounded-lg border-2 font-bold text-sm cursor-pointer transition-colors ${
                   grades.includes(g) ? 'border-green-700 bg-green-50 text-green-800' : 'border-gray-300 bg-white text-gray-500 hover:border-gray-400'
                 }`}>
                 Grade {g}
@@ -156,43 +174,48 @@ export function BuyerMarketplace() {
           </div>
           <div className="flex items-center gap-1.5 group">
             {[1, 2, 3, 4, 5].map(star => (
-              <svg 
-                key={star} 
+              <button
+                key={star}
+                type="button"
                 onClick={() => setMinStars(star)}
-                className="cursor-pointer transition-transform hover:scale-110"
-                width="28" height="28" viewBox="0 0 24 24" 
-                fill={star <= minStars ? '#F59E0B' : 'transparent'}
-                stroke={star <= minStars ? '#F59E0B' : '#D1D5DB'}
-                strokeWidth="2"
+                aria-label={`At least ${star} stars`}
+                className="grid place-items-center w-10 h-10 shrink-0 rounded-md"
               >
-                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
-              </svg>
+                <svg
+                  width="25" height="25" viewBox="0 0 24 24"
+                  fill={star <= minStars ? '#F59E0B' : 'transparent'}
+                  stroke={star <= minStars ? '#F59E0B' : '#D1D5DB'}
+                  strokeWidth="2"
+                  aria-hidden="true"
+                >
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                </svg>
+              </button>
             ))}
             <span className="text-sm font-bold text-gray-700 ml-2">{minStars > 0 ? `${minStars}.0+` : t('buyer.any')}</span>
           </div>
         </div>
 
         <button onClick={() => { setSearch(''); setGrades(['A']); setMinStars(0); setSelectedCrops([]) }}
-          className="p-2.5 bg-gray-100 text-gray-700 border border-gray-300 rounded-lg font-semibold text-sm hover:bg-gray-200 transition-colors mt-auto">
+          className="min-h-11 w-full p-2.5 bg-gray-100 text-gray-700 border border-gray-300 rounded-lg font-semibold text-sm hover:bg-gray-200 transition-colors mt-auto">
           {t('buyer.clearAll')}
         </button>
+        </div>
       </aside>
 
       {/* Main grid */}
-      <div className="flex-1 p-6 md:p-8 overflow-y-auto">
-        <div className="flex items-center justify-between mb-6">
+      <div className="min-w-0 flex-1 p-4 sm:p-6 md:p-8 overflow-y-auto">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">
           <div>
-            <h1 className="font-bold text-2xl text-gray-900 m-0 flex items-center gap-4">
-              {t('buyer.availableListings')}
-              <button 
-                onClick={() => navigate('/buyer/orders')}
-                className="text-sm bg-green-100 text-green-800 hover:bg-green-200 px-4 py-1.5 rounded-lg font-bold transition-colors border border-green-200"
-              >
-                My Orders
-              </button>
-            </h1>
+            <h1 className="font-bold text-xl sm:text-2xl text-gray-900 m-0">{t('buyer.availableListings')}</h1>
             <div className="text-sm text-gray-500 font-semibold mt-1">{filtered.length} {t('buyer.found')}</div>
           </div>
+          <button
+            onClick={() => navigate('/buyer/orders')}
+            className="self-start sm:self-auto min-h-11 text-sm bg-green-100 text-green-800 hover:bg-green-200 px-4 py-2 rounded-lg font-bold transition-colors border border-green-200"
+          >
+            My Orders
+          </button>
         </div>
 
         {loading ? (
@@ -207,7 +230,7 @@ export function BuyerMarketplace() {
           <>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
               {paginatedListings.map(item => (
-              <div key={item.id} className="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm flex flex-col hover:shadow-md transition-shadow">
+              <div key={item.id} className="min-w-0 bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm flex flex-col hover:shadow-md transition-shadow">
                 {/* Photo */}
                 <div className="h-40 bg-green-50 relative overflow-hidden">
                   <img
@@ -224,14 +247,14 @@ export function BuyerMarketplace() {
                 </div>
 
                 {/* Card body */}
-                <div className="p-5 flex-1 flex flex-col gap-3">
-                  <h3 className="font-bold text-lg text-gray-900 m-0 leading-tight">{t(item.crop)}</h3>
+                <div className="p-4 sm:p-5 flex-1 flex flex-col gap-3">
+                  <h3 className="font-bold text-base sm:text-lg text-gray-900 m-0 leading-tight break-words">{t(item.crop)}</h3>
                   <div className="text-xs text-gray-500">
                     <span className="font-semibold text-gray-700">{item.farmer}</span> · {t(item.region)}
                   </div>
                   <div className="flex items-center justify-between mt-1">
                     <div>
-                      <div className="font-extrabold text-2xl text-green-800">₹{item.price.toLocaleString()}<span className="text-xs font-semibold text-gray-500">/q</span></div>
+                      <div className="font-extrabold text-xl sm:text-2xl text-green-800">₹{item.price.toLocaleString()}<span className="text-xs font-semibold text-gray-500">/q</span></div>
                       <div className="text-xs text-gray-600 font-medium">{item.weight} {t('buyer.available')}</div>
                     </div>
                     <div className="flex items-center gap-1 bg-yellow-50 px-2 py-1 rounded-md border border-yellow-200">
@@ -253,21 +276,21 @@ export function BuyerMarketplace() {
 
             {/* Pagination Controls */}
             {totalPages > 0 && (
-              <div className="flex items-center justify-center gap-6 mt-10 mb-4">
+              <div className="flex items-center justify-center gap-2 sm:gap-6 mt-8 sm:mt-10 mb-4">
                 <button
                   onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
                   disabled={currentPage === 1}
-                  className="px-4 py-2 bg-white border border-gray-300 rounded-lg font-semibold text-gray-700 disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50 transition-colors shadow-sm"
+                  className="min-h-11 px-3 sm:px-4 py-2 bg-white border border-gray-300 rounded-lg font-semibold text-sm sm:text-base text-gray-700 disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50 transition-colors shadow-sm"
                 >
                   {t('buyer.prevPage')}
                 </button>
-                <div className="text-sm font-semibold text-gray-600">
+                <div className="text-xs sm:text-sm font-semibold text-gray-600 whitespace-nowrap">
                   {t('buyer.page')} <span className="text-gray-900">{currentPage}</span> {t('buyer.of')} <span className="text-gray-900">{totalPages}</span>
                 </div>
                 <button
                   onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
                   disabled={currentPage === totalPages || totalPages === 0}
-                  className="px-4 py-2 bg-white border border-gray-300 rounded-lg font-semibold text-gray-700 disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50 transition-colors shadow-sm"
+                  className="min-h-11 px-3 sm:px-4 py-2 bg-white border border-gray-300 rounded-lg font-semibold text-sm sm:text-base text-gray-700 disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50 transition-colors shadow-sm"
                 >
                   {t('buyer.nextPage')}
                 </button>
@@ -286,7 +309,7 @@ export function BuyerMarketplace() {
       </div>
 
       {toast.show && (
-        <div className="fixed bottom-6 right-6 bg-emerald-600 text-white px-6 py-3 rounded-xl font-bold shadow-lg z-50 flex items-center gap-3 animate-in fade-in slide-in-from-bottom-4">
+        <div className="fixed bottom-4 inset-x-4 sm:inset-x-auto sm:right-6 max-w-lg mx-auto sm:mx-0 bg-emerald-600 text-white px-4 sm:px-6 py-3 rounded-xl font-bold text-sm sm:text-base shadow-lg z-50 flex items-center gap-3 animate-in fade-in slide-in-from-bottom-4">
           <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
           </svg>

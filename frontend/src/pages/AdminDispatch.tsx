@@ -201,10 +201,10 @@ export function AdminDispatch() {
   };
 
   return (
-    <main className="bg-gray-50 min-h-[calc(100vh-68px)] flex flex-col md:flex-row">
+    <main className="bg-gray-50 min-h-[calc(100dvh-68px)] flex flex-col lg:flex-row">
       {/* Left panel */}
-      <aside className="w-full md:w-[400px] bg-white border-r border-gray-200 flex flex-col h-[calc(100vh-68px)]">
-        <div className="p-5 border-b border-gray-200 bg-gray-50">
+      <aside className="w-full lg:w-[400px] lg:shrink-0 bg-white border-b lg:border-b-0 lg:border-r border-gray-200 flex flex-col max-h-[55vh] lg:max-h-none lg:h-[calc(100dvh-68px)]">
+        <div className="p-4 sm:p-5 border-b border-gray-200 bg-gray-50">
           <button
             onClick={handleOptimize}
             disabled={running || optimized}
@@ -214,7 +214,7 @@ export function AdminDispatch() {
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto p-4">
+        <div className="flex-1 min-h-0 overflow-y-auto p-3 sm:p-4">
           {!optimized && !running && (
             <div className="flex flex-col items-center justify-center h-full text-center px-4">
               <div className="text-4xl mb-4">📍</div>
@@ -279,7 +279,7 @@ export function AdminDispatch() {
       </aside>
 
       {/* Map area */}
-      <div className="flex-1 relative bg-blue-50 z-0 h-[50vh] md:h-auto">
+      <div className="w-full lg:flex-1 relative bg-blue-50 z-0 h-[55vh] min-h-[320px] lg:h-auto lg:min-h-0">
         <MapContainer center={[22.5937, 78.9629]} zoom={5} style={{ height: '100%', width: '100%' }}>
           <MapController setZoom={setMapZoom} />
           <TileLayer
@@ -347,7 +347,7 @@ export function AdminDispatch() {
         </MapContainer>
 
         {/* Floating status */}
-        <div className="absolute top-4 right-4 z-[1000] bg-white px-4 py-2 rounded-lg shadow-lg border border-gray-200">
+        <div className="absolute top-3 right-3 sm:top-4 sm:right-4 z-[1000] max-w-[calc(100%-1.5rem)] bg-white px-3 sm:px-4 py-2 rounded-lg shadow-lg border border-gray-200">
           <div className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">{t('admin.netStatus')}</div>
           <div className="flex items-center gap-2">
             {running ? (
