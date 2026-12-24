@@ -4,6 +4,12 @@ import Select from 'react-select';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useOrders } from '../contexts/OrderContext';
 import { useNavigate } from 'react-router-dom';
+import { cropOptions as defaultCropOptions } from '../utils/cropData';
+
+const fallbackListings = [
+  { id: 1, crop: 'Wheat', farmer: 'KSN-812', region: 'Ludhiana, Punjab', weight: '40 Quintal', price: 2510, grade: 'A', rating: 5.0, img: 'photo-1574323347407-f5e1ad6d020b' },
+  { id: 2, crop: 'Rice', farmer: 'KSN-104', region: 'Karnal, Haryana', weight: '25 Quintal', price: 4200, grade: 'A+', rating: 4.8, img: 'photo-1536304929831-ee1ca9d44906' },
+];
 
 export function BuyerMarketplace() {
   const { t } = useLanguage();
@@ -14,18 +20,18 @@ export function BuyerMarketplace() {
   const [grades, setGrades] = useState<string[]>(['A']);
   const [minStars, setMinStars] = useState(0);
   const [selectedCrops, setSelectedCrops] = useState<{label: string, value: string}[]>([]);
-  const [cropOptions, setCropOptions] = useState<{label: string, value: string}[]>([]);
-  const [listings, setListings] = useState<any[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [cropOptions, setCropOptions] = useState<{label: string, value: string}[]>(() =>
+    defaultCropOptions.map(crop => ({ label: t(crop.label), value: crop.value }))
+  );
+  const [listings, setListings] = useState<any[]>(fallbackListings);
   const [currentPage, setCurrentPage] = useState(1);
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
   const ITEMS_PER_PAGE = 20;
 
   useEffect(() => {
+    let cancelled = false;
     const fetchMarketplace = async () => {
-      setLoading(true);
-      
       // 1. Fetch Top 30 crops and their DB modal prices
       let fetchedCrops: any[] = [];
       try {
@@ -34,12 +40,17 @@ export function BuyerMarketplace() {
           fetchedCrops = res.data.data;
         }
       } catch (e) {
-        console.error("Failed to fetch crop prices", e);
+        if (!cancelled) console.error("Failed to fetch crop prices", e);
       }
-      
+
+      if (cancelled) return;
       if (fetchedCrops.length > 0) {
-        // Set the multi-select options
-        setCropOptions(fetchedCrops.map(c => ({ label: t(c.commodity), value: c.commodity })));
+        const databaseOptions = fetchedCrops.map(c => ({ label: t(c.commodity), value: c.commodity }));
+        setCropOptions(currentOptions => {
+          const optionsByValue = new Map(currentOptions.map(option => [option.value, option]));
+          databaseOptions.forEach(option => optionsByValue.set(option.value, option));
+          return Array.from(optionsByValue.values());
+        });
         
         // Generate 500 realistic listings distributed among these crops
         const generatedListings = [];
@@ -74,9 +85,11 @@ export function BuyerMarketplace() {
           { id: 2, crop: 'Rice', farmer: 'KSN-104', region: 'Karnal, Haryana', weight: '25 Quintal', price: 4200, grade: 'A+', rating: 4.8, img: 'photo-1536304929831-ee1ca9d44906' },
         ]);
       }
-      setLoading(false);
     };
     fetchMarketplace();
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   const filtered = listings.filter(l => {
@@ -218,16 +231,7 @@ export function BuyerMarketplace() {
           </button>
         </div>
 
-        {loading ? (
-          <div className="flex justify-center items-center py-20 text-green-800 font-bold">
-            <svg className="animate-spin -ml-1 mr-3 h-8 w-8 text-green-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-              <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-              <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-            </svg>
-            {t('buyer.loading')}
-          </div>
-        ) : (
-          <>
+        <>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
               {paginatedListings.map(item => (
               <div key={item.id} className="min-w-0 bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm flex flex-col hover:shadow-md transition-shadow">
@@ -296,10 +300,9 @@ export function BuyerMarketplace() {
                 </button>
               </div>
             )}
-          </>
-        )}
+        </>
 
-        {!loading && filtered.length === 0 && (
+        {filtered.length === 0 && (
           <div className="text-center py-20 text-gray-500">
             <div className="text-5xl mb-4">🌾</div>
             <div className="font-bold text-xl text-gray-900">{t('buyer.noMatch')}</div>
